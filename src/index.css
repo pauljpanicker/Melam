@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-bg: #0A0A0A;
+  --color-brand-text: #EAEAEA;
+  --color-brand-muted: #9A9A9A;
+  --color-brand-accent: #C6A343;
+
+  --font-serif: "Cormorant", serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: #0A0A0A;
+    color: var(--color-brand-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* Rich matte grain texture */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+  }
+}
+
+@layer components {
+  .btn-premium {
+    @apply bg-linear-to-r from-[#63517a] to-[#4a7a7a] text-white px-8 py-3.5 rounded-full font-sans text-sm font-medium tracking-wide flex items-center justify-center gap-2 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-purple-500/10;
+  }
+
+  .nav-link {
+    @apply text-sm text-[#EAEAEA] hover:text-white transition-colors duration-300;
+  }
+
+  .service-card {
+    @apply bg-[#121212] border border-white/5 rounded-2xl p-6 flex flex-col items-center transition-all duration-500 hover:bg-[#181818] hover:border-white/10 hover:-translate-y-2;
+  }
+}

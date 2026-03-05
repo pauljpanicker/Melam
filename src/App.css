@@ -1,0 +1,6 @@
+/* Cleaned default App.css to prevent layout interference */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
